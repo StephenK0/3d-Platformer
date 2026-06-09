@@ -9,7 +9,7 @@ public class PlayerMove : MonoBehaviour
 
   [SerializeField] private protected float speed = 0.75f;
   [SerializeField] private protected float slide = 0.25f;
-  [SerializeField] private protected float jumpStrength = -1;
+//[SerializeField] private protected float jumpStrength = -1;
 
   //How much downward motion is increased each grame. 
   [SerializeField] private protected float gravityStrength = -0.001f;
@@ -22,6 +22,9 @@ public class PlayerMove : MonoBehaviour
 
   [SerializeField] private protected float verticalCameraMinClamp = -20;
   [SerializeField] private protected float verticalCameraMaxClamp = 80;
+
+  //If a player gets a speed boost from jumping (depends on which implementation of JumpStyle is used) then it will only be applied if the player's speed is less than this 
+  [SerializeField] private protected float jumpSpeedBoostMovementThreshold = 0.001f;
 
   //The signed vertical motion applied each frame at any given moment. 
   private protected float gravity = 0;
@@ -37,13 +40,17 @@ public class PlayerMove : MonoBehaviour
   }
 
   void Update() {
+    Vector3 jumpForce = jump.GetJump();
+    gravity -= jumpForce.y;
+    if(controller.isGrounded) jump.SetCanJump(true);
+    Vector3 jumpSpeedBoost = new Vector3(jumpForce.x, 0, jumpForce.z);
+    Debug.Log(movementDirection.sqrMagnitude / (speed*speed));
+    if(movementDirection.sqrMagnitude < jumpSpeedBoostMovementThreshold * jumpSpeedBoostMovementThreshold * speed * speed) jumpSpeedBoost = Vector3.zero; //We make the speed boost zero if the player isn't already moving (or is moving under a certain threshold). 
     
-    
-
-    slideDirection = slideDirection * slide + (1-slide) * movementDirection;
+    slideDirection = slideDirection * slide + (1-slide) * (movementDirection + jumpSpeedBoost);
     slideDirection.y = movementDirection.y; //Since we only want sliding to be applied based on xz movement. 
     controller.Move(transform.rotation * slideDirection);
-
+    
     DoGravity();
   }
 
@@ -65,7 +72,10 @@ public class PlayerMove : MonoBehaviour
   }
 
   void OnJump(InputValue inp) {
-    gravity = jumpStrength;
+    jump.SetJumpInput(true);
+  }
+  void OnStopJumping(InputValue inp) {
+    jump.SetJumpInput(false);
   }
 
   void DoGravity() {

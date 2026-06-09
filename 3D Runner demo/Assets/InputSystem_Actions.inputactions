@@ -58,7 +58,16 @@
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "StopJumping",
+                    "type": "Button",
+                    "id": "f4a62c9b-7dfc-4afc-a1d6-01321a9dba02",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Previous",
@@ -405,6 +414,39 @@
                     "processors": "",
                     "groups": "XR",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2541304f-e5bb-4ea9-954c-2e1f098e8a9f",
+                    "path": "<Keyboard>/space",
+                    "interactions": "Press(behavior=1)",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "StopJumping",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2ba74075-3eae-4f21-9a3e-6e44a1dc56eb",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "Press(behavior=1)",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "StopJumping",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "df92d839-2406-47cd-a5ae-81ee4756946c",
+                    "path": "<XRController>/secondaryButton",
+                    "interactions": "Press(behavior=1)",
+                    "processors": "",
+                    "groups": "XR",
+                    "action": "StopJumping",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
