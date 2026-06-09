@@ -33,6 +33,7 @@ public class PlayerMove : MonoBehaviour
 
   void Start() {
     CheckComponents();
+    Cursor.lockState = CursorLockMode.Locked;
   }
 
   void Update() {
