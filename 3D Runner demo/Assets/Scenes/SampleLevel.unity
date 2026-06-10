@@ -4884,7 +4884,6 @@ GameObject:
   - component: {fileID: 522582708}
   - component: {fileID: 522582707}
   - component: {fileID: 522582712}
-  - component: {fileID: 522582711}
   m_Layer: 0
   m_Name: MovingPlatform1
   m_TagString: Untagged
@@ -4981,23 +4980,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1313933375}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &522582711
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 522582706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78e5870a1d2d8a2429d66ae08234f8a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  point1: {fileID: 606938651}
-  point2: {fileID: 2064885561}
-  speed: 6
-  delay: 0.5
-  movingPlatform: {fileID: 522582706}
 --- !u!54 &522582712
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7719,6 +7701,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 940912470}
+  - component: {fileID: 940912471}
   m_Layer: 0
   m_Name: MovingPlatform2Parent
   m_TagString: Untagged
@@ -7744,6 +7727,23 @@ Transform:
   - {fileID: 214197503}
   m_Father: {fileID: 2048712551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &940912471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940912469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78e5870a1d2d8a2429d66ae08234f8a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  point1: {fileID: 2056327628}
+  point2: {fileID: 214197499}
+  speed: 6
+  delay: 0.25
+  movingPlatform: {fileID: 1997642918}
 --- !u!1 &942655280
 GameObject:
   m_ObjectHideFlags: 0
@@ -10993,6 +10993,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1313933375}
+  - component: {fileID: 1313933376}
   m_Layer: 0
   m_Name: MovingPlatform1Parent
   m_TagString: Untagged
@@ -11018,6 +11019,23 @@ Transform:
   - {fileID: 2064885562}
   m_Father: {fileID: 2048712551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1313933376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313933374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78e5870a1d2d8a2429d66ae08234f8a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  point1: {fileID: 606938651}
+  point2: {fileID: 2064885561}
+  speed: 6
+  delay: 0.25
+  movingPlatform: {fileID: 522582706}
 --- !u!1 &1321694660
 GameObject:
   m_ObjectHideFlags: 0
@@ -17067,7 +17085,6 @@ GameObject:
   - component: {fileID: 1997642921}
   - component: {fileID: 1997642920}
   - component: {fileID: 1997642919}
-  - component: {fileID: 1997642923}
   m_Layer: 0
   m_Name: MovingPlatform2
   m_TagString: Untagged
@@ -17164,23 +17181,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 940912470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1997642923
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1997642918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78e5870a1d2d8a2429d66ae08234f8a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  point1: {fileID: 2056327628}
-  point2: {fileID: 214197499}
-  speed: 6
-  delay: 0.25
-  movingPlatform: {fileID: 1997642918}
 --- !u!1 &1998737314
 GameObject:
   m_ObjectHideFlags: 0
