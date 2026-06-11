@@ -7,23 +7,46 @@ using UnityEngine;
  */
 public class Finishpoint : MonoBehaviour
 {
+
   [SerializeField] GameObject leaderboard;
 
-  [SerializeField] IList<Score> byCoin;
-  [SerializeField] IList<Score> byTime;
+  List<Score> byCoin;
+  List<Score> byTime;
 
-  void Start() {
-    byCoin = new List<Score>();
-    byTime = new List<Score>();
-  }
+  [SerializeField] int howMany = 5;
+
   void OnTriggerEnter(Collider other) {
     PlayerStats player = other.gameObject.GetComponent<PlayerStats>();
     if(player == null) return;
 
     byCoin.Add(player.Score);
     byTime.Add(player.Score);
+    FindHighscores(byCoin, new CompareByCollect());
+    FindHighscores(byTime, new CompareByTime());
+
     leaderboard.SetActive(true); //Show leaderboard
     other.gameObject.GetComponent<PlayerMove>().enabled = false; //Paralyze player
     player.enabled = false; //Paralyze score
+  }
+
+  void FindHighscores(List<Score> list, IComparer<Score> compareBy) {
+    list.Sort(compareBy);
+    while(list.Count > howMany) list.RemoveAt(list.Count - 1);
+  }
+
+  class CompareByTime : IComparer<Score> {
+    public int Compare(Score lhs, Score rhs) {
+      int result = lhs.Time.CompareTo(rhs.Time);
+      if(result == 0) result = -1 * lhs.Collected.CompareTo(rhs.Collected);
+      return result;
+    }
+  }
+
+  class CompareByCollect : IComparer<Score> {
+    public int Compare(Score lhs, Score rhs) {
+      int result = -1 * lhs.Collected.CompareTo(rhs.Collected);
+      if(result == 0) result = lhs.Time.CompareTo(rhs.Time);
+      return result;
+    }
   }
 }
