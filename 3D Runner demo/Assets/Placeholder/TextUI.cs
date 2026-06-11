@@ -9,6 +9,6 @@ public class TextUI : MonoBehaviour
   // Update is called once per frame
   void Update()
   {
-    text.text = "Score: " + stats.GetScoreCount() + "\nTime: " + stats.GetTimer();
+    text.text = "Score: " + stats.Score.Collected + "\nTime: " + stats.Score.Time;
   }
 }

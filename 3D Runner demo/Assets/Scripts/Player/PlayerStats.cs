@@ -14,37 +14,33 @@ public class PlayerStats : MonoBehaviour
 {
   [SerializeField] Checkpoint checkpoint;
 
-  float timer;
-  int coinCount; 
+  public Score Score { get; private set; }
+
+  private void Start() {
+    Score = new Score(0, 0);
+  }
 
   public void Die() {
     checkpoint.ResetCollectibles();
 
     checkpoint.ResetTransform(transform);
-    timer = checkpoint.ResetTimer();
-    coinCount = checkpoint.ResetScore();
+    Score.Collected = checkpoint.Score.Collected;
+    Score.Time = checkpoint.Score.Time;
   }
 
   public void CollectCoin(Collectible coin) {
     checkpoint.Add(coin);
     coin.Hide();
-    coinCount++;
+    Score.Collected++;
   }
 
   void Update(){
-    timer += Time.deltaTime;
+    Score.Time += Time.deltaTime;
     //TODO: Maybe update timer and coin UI here?
-    Debug.Log("Score: " + coinCount);
-    Debug.Log("Time: " + timer);
+    Debug.Log("Score: " + Score.Collected);
+    Debug.Log("Time: " + Score.Time);
   }
-  public float GetTimer() {
-    return timer;
-  }
-
-  public int GetScoreCount() {
-    return coinCount;
-  }
-
+  
   /// <summary>
   /// 	Called when the player reaches the next checkpoint. If the new Checkpoint is different from the current Checkpoint, the old Checkpoint is replaced by it. 
   /// </summary>
@@ -59,7 +55,7 @@ public class PlayerStats : MonoBehaviour
     if(next.Equals(checkpoint)) return false;
 
     checkpoint = next;
-    next.Save(timer, coinCount);
+    next.Save(Score);
     return true;
   }
 

@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
-  ISet<Collectible> collected; //The Collectible's that have been collected while this Checkpoint is active. 
+  ISet<Collectible> collectibles; //The Collectible's that have been collected while this Checkpoint is active. 
 
-  float timerValue;
-  int scoreValue;
+  public Score Score { get; private set; }
 
   void Start() {
-    Save(0, 0);
+    if(Score == null) Score = new Score(0, 0);
+    Save(new Score(0, 0));
   }
 
   public void ResetCollectibles() {
-    foreach(Collectible c in collected) c.Show();
+    foreach(Collectible c in collectibles) c.Show();
   }
 
   public void ResetTransform(Transform other) {
@@ -24,22 +24,14 @@ public class Checkpoint : MonoBehaviour
     controller.enabled = true;
   }
 
-  public float ResetTimer() {
-    return timerValue;
-  }
-
-  public int ResetScore() {
-    return scoreValue;
-  }
-
   public void Add(Collectible c) {
-    collected.Add(c);
+    collectibles.Add(c);
   }
 
-  public void Save(float time, int score) {
-    timerValue = time;
-    scoreValue = score;
-    collected = new HashSet<Collectible>();
+  public void Save(Score score) {
+    this.Score.Time = score.Time;
+    this.Score.Collected = score.Collected;
+    collectibles = new HashSet<Collectible>();
   }
 
   void OnTriggerEnter(Collider other) {
