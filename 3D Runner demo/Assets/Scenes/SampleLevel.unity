@@ -4906,7 +4906,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -7702,6 +7702,7 @@ GameObject:
   m_Component:
   - component: {fileID: 940912470}
   - component: {fileID: 940912471}
+  - component: {fileID: 940912472}
   m_Layer: 0
   m_Name: MovingPlatform2Parent
   m_TagString: Untagged
@@ -7744,6 +7745,27 @@ MonoBehaviour:
   speed: 6
   delay: 0.25
   movingPlatform: {fileID: 1997642918}
+--- !u!65 &940912472
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940912469}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &942655280
 GameObject:
   m_ObjectHideFlags: 0
@@ -10994,6 +11016,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1313933375}
   - component: {fileID: 1313933376}
+  - component: {fileID: 1313933377}
   m_Layer: 0
   m_Name: MovingPlatform1Parent
   m_TagString: Untagged
@@ -11036,6 +11059,27 @@ MonoBehaviour:
   speed: 6
   delay: 0.25
   movingPlatform: {fileID: 522582706}
+--- !u!65 &1313933377
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313933374}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1321694660
 GameObject:
   m_ObjectHideFlags: 0
