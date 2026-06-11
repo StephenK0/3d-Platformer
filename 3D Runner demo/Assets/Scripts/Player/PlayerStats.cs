@@ -36,9 +36,9 @@ public class PlayerStats : MonoBehaviour
 
   void Update(){
     Score.Time += Time.deltaTime;
-    //TODO: Maybe update timer and coin UI here?
-    Debug.Log("Score: " + Score.Collected);
-    Debug.Log("Time: " + Score.Time);
+        //TODO: Maybe update timer and coin UI here?
+        Debug.Log("Score: " + Score.Collected);
+        Debug.Log("Time: " + Score.Time);
   }
   
   /// <summary>

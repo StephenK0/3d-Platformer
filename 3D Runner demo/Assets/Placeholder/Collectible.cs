@@ -12,17 +12,27 @@ using UnityEngine;
 
 public class Collectible : MonoBehaviour
 {
-  bool show = true;
-  
-  //TODO!
-  //This method will be called by a Checkpoint when the player dies, to make the coin visible and interactable again. 
-  public void Show() { show = true; }
+    // bool show = true;
 
-  public void Hide() { 
-	  show = false; }
-  
-  void Update() {
-    GetComponent<Renderer>().enabled = show;
-  }
+    private void OnTriggerEnter(Collider other)
+    {
+        Hide();
+    }
 
+    //TODO!
+    //This method will be called by a Checkpoint when the player dies, to make the coin visible and interactable again. 
+    public void Show() 
+    {
+        Instantiate(gameObject);
+    }
+
+    public void Hide() 
+    {
+        Destroy(gameObject);
+    }
+
+    //void Update()
+    //{
+    //    GetComponent<Renderer>().enabled = show;
+    //}
 }
