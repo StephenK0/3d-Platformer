@@ -1,9 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 /* 
- * Given a list of scores, displays them. 
+ * Given a list of scores, displays them via a TMP_Text. 
  */
 public class Leaderboard : MonoBehaviour
 {
+  [SerializeField] TMP_Text text;
+  public void Display(List<Score> scores) {
+    text.text = "Scores and times:";
+    foreach(Score s in scores) {
+      text.text += "\n" + s.Collected + " points, in " + s.Time + " seconds.";
+    }
+  }
 }
