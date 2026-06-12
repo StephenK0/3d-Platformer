@@ -30,7 +30,6 @@ public class PlayerStats : MonoBehaviour
 
   public void CollectCoin(Collectible coin) {
     checkpoint.Add(coin);
-    coin.Hide();
     Score.Collected++;
   }
 

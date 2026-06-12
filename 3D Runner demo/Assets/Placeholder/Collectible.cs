@@ -12,27 +12,31 @@ using UnityEngine;
 
 public class Collectible : MonoBehaviour
 {
-    // bool show = true;
+    private Vector3 collectibleSpawnPosition;
+
+    private void Start()
+    {
+        collectibleSpawnPosition = transform.position;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
-        Hide();
+        if (other.gameObject.tag.Equals("Player"))
+        {
+            Hide();
+            other.gameObject.GetComponent<PlayerStats>().CollectCoin(this);
+        }
     }
 
     //TODO!
     //This method will be called by a Checkpoint when the player dies, to make the coin visible and interactable again. 
     public void Show() 
     {
-        Instantiate(gameObject);
+        gameObject.transform.position = collectibleSpawnPosition;
     }
 
     public void Hide() 
     {
-        Destroy(gameObject);
+        gameObject.transform.position = gameObject.transform.position + new Vector3(1000, 1000, 1000);
     }
-
-    //void Update()
-    //{
-    //    GetComponent<Renderer>().enabled = show;
-    //}
 }
