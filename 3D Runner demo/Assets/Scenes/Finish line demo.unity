@@ -950,7 +950,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278190335
   m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1006,7 +1006,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -27.248108, y: 0, z: -42.424194, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -10187,15 +10187,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2745043172158728090, guid: bc60876337fc2a14e9039638028817d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.55598927
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2745043172158728090, guid: bc60876337fc2a14e9039638028817d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.50000095
+      value: 0.22
       objectReference: {fileID: 0}
     - target: {fileID: 2745043172158728090, guid: bc60876337fc2a14e9039638028817d4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.5922546
+      value: -1.59
       objectReference: {fileID: 0}
     - target: {fileID: 2745043172158728090, guid: bc60876337fc2a14e9039638028817d4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10967,7 +10967,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278190335
   m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11023,7 +11023,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: -35.114594}
+  m_margin: {x: -55.558853, y: 0, z: 0, w: -35.114594}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

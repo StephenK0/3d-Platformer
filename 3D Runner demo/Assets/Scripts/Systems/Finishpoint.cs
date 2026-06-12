@@ -4,6 +4,7 @@ using UnityEngine;
 /* 
  * Like a Checkpoint, but reaching it signals the end of the level, rather than a save point. 
  * Disables the player, and updates and enables the leaderboard menu. 
+ * Actually, this script also keeps track of the highscores themselves. Maybe it could be split into separate scripts? 
  */
 public class Finishpoint : MonoBehaviour
 {
@@ -37,8 +38,8 @@ public class Finishpoint : MonoBehaviour
     FindHighscores(byTime, new CompareByTime());
 
     leaderboard.SetActive(true); //Show leaderboard
-    timed.Display(byTime); //Update Leaderboard values.
-    coins.Display(byCoin); //Update Leaderboard values.
+    timed.Display(byTime, player.Score); //Update Leaderboard values.
+    coins.Display(byCoin, player.Score); //Update Leaderboard values.
 
     other.gameObject.GetComponent<PlayerMove>().enabled = false; //Paralyze player
     player.enabled = false; //Paralyze score
