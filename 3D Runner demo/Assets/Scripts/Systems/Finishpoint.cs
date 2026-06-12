@@ -10,8 +10,8 @@ public class Finishpoint : MonoBehaviour
 
   [SerializeField] GameObject leaderboard;
 
-  List<Score> byCoin;
-  List<Score> byTime;
+  static List<Score> byCoin;
+  static List<Score> byTime;
 
   [SerializeField] Leaderboard timed;
   [SerializeField] Leaderboard coins;
@@ -19,9 +19,14 @@ public class Finishpoint : MonoBehaviour
   [SerializeField] int howMany = 5;
 
   void Start() {
+    if(byCoin == null || byTime == null) ClearHighscores();
+  }
+
+  public void ClearHighscores() {
     byCoin = new List<Score>();
     byTime = new List<Score>();
   }
+
   void OnTriggerEnter(Collider other) {
     PlayerStats player = other.gameObject.GetComponent<PlayerStats>();
     if(player == null) return;
@@ -32,8 +37,9 @@ public class Finishpoint : MonoBehaviour
     FindHighscores(byTime, new CompareByTime());
 
     leaderboard.SetActive(true); //Show leaderboard
-    timed.Display(byTime);
-    coins.Display(byCoin);
+    timed.Display(byTime); //Update Leaderboard values.
+    coins.Display(byCoin); //Update Leaderboard values.
+
     other.gameObject.GetComponent<PlayerMove>().enabled = false; //Paralyze player
     player.enabled = false; //Paralyze score
   }
