@@ -248,13 +248,13 @@ MonoBehaviour:
   jump: {fileID: 0}
   speed: 0.2
   slide: 0.97
-  jumpStrength: -0.5
   gravityStrength: -0.01
   gravityCap: 0.1
   xLookStrength: 0.1
   yLookStrength: 0.1
   verticalCameraMinClamp: 30
   verticalCameraMaxClamp: 90
+  jumpSpeedBoostMovementThreshold: 0.001
 --- !u!114 &8859118608177884503
 MonoBehaviour:
   m_ObjectHideFlags: 0
