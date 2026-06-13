@@ -19,6 +19,15 @@ public class Collectible : MonoBehaviour
         collectibleSpawnPosition = transform.position;
     }
 
+    // Test Show() and Hide().
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.T) && gameObject.transform.position != collectibleSpawnPosition)
+        {
+            Show();
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag.Equals("Player"))
