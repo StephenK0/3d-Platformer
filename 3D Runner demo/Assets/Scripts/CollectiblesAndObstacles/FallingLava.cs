@@ -1,9 +1,13 @@
+using System.Collections;
 using UnityEngine;
 
 public class FallingLava : MonoBehaviour
 {
 
     [SerializeField] string playerTag = "Player";
+    [SerializeField] float generateGap = 2.0f;
+
+    private float time = 0.0f;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -11,18 +15,24 @@ public class FallingLava : MonoBehaviour
         {
             Debug.Log("LAVA!");
             Destroy(other.gameObject);
+            Destroy(gameObject);
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        // TODO: randomly generate falling lava.
+        // Randomly generate lava.
+        if (time > generateGap)
+        {
+            time = 0.0f;
+            Instantiate(gameObject, new Vector3(Random.Range(-9, 0), 25, Random.Range(-5, 10)), Quaternion.identity);
+        }
+
+        if (gameObject.transform.position.y < 0)
+        {
+            Destroy(gameObject);
+        }
+
+        time += Time.deltaTime;
     }
 }

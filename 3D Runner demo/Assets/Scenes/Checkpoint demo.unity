@@ -3332,6 +3332,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2048712551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &332992804 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3644175255984400859, guid: 5483ef6399be2c14293e1ab4018804aa, type: 3}
+  m_PrefabInstance: {fileID: 2876544612598220091}
+  m_PrefabAsset: {fileID: 0}
+--- !u!75 &332992811
+ConstantForce:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332992804}
+  m_Enabled: 1
+  m_Force: {x: 0, y: -4, z: 0}
+  m_RelativeForce: {x: 0, y: 0, z: 0}
+  m_Torque: {x: 0, y: 0, z: 0}
+  m_RelativeTorque: {x: 0, y: 0, z: 0}
 --- !u!1 &357493077
 GameObject:
   m_ObjectHideFlags: 0
@@ -8654,7 +8671,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5, y: -0.5, z: 1.5}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalScale: {x: 3, y: 1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -22639,6 +22656,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1650753108530206361, guid: 5483ef6399be2c14293e1ab4018804aa, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3644175255984400859, guid: 5483ef6399be2c14293e1ab4018804aa, type: 3}
       propertyPath: m_Name
       value: FallingLava
@@ -22646,7 +22667,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3644175255984400859, guid: 5483ef6399be2c14293e1ab4018804aa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 332992811}
   m_SourcePrefab: {fileID: 100100000, guid: 5483ef6399be2c14293e1ab4018804aa, type: 3}
 --- !u!1001 &9084113103335227145
 PrefabInstance:
